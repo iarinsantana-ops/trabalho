@@ -1,50 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controles de Notas</title>
-    <!-- Estilização automática sem escrever CSS -->
+    <title>Controle de Notas</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 
 <body>
     <main class="container">
-        <h1>Controles de Notas Escolares</h1>
+        <h1>Controle de Notas Escolares</h1>
 
-        <form id="form-notas">
+        <!-- TELA 1: LOGIN E CADASTRO -->
+        <section id="tela-auth">
             <div class="grid">
-                <input type="text" id="aluno" placeholder="Nome do aluno" required>
-                <input type="text" id="disciplina" placeholder="Disciplina" required>
-                <input type="text" id="turma" placeholder="Turma" required>
-            </div>
-            <div class="grid">
-                <input type="number" id="nota1" placeholder="Nota 1" step="0.1" min="0" max="10" required>
-                <input type="number" id="nota2" placeholder="Nota 2" step="0.1" min="0" max="10" required>
-                <button type="submit">Lançar Nota</button>
-            </div>
-        </form>
+                <!-- Card de Login -->
+                <article>
+                    <header><strong>Entrar</strong></header>
+                    <form id="form-login">
+                        <input type="email" id="login-email" placeholder="E-mail" required>
+                        <fieldset role="group">
+                            <input type="password" id="login-senha" placeholder="Senha" required>
+                            <button type="button" class="outline secondary toggle-senha" data-target="login-senha" title="Mostrar/Ocultar senha">👁️</button>
+                        </fieldset>
+                        <button type="submit">Acessar Sistema</button>
+                    </form>
+                    <footer>
+                        <small>Admin padrão: <code>admin@escola.com</code> | Senha: <code>admin123</code></small>
+                    </footer>
+                </article>
 
-        <hr>
+                <!-- Card de Cadastro -->
+                <article>
+                    <header><strong>Criar Conta</strong></header>
+                    <form id="form-cadastro">
+                        <input type="text" id="cad-nome" placeholder="Nome completo (ex: João Silva)" required>
+                        <input type="email" id="cad-email" placeholder="E-mail" required>
+                        <fieldset role="group">
+                            <input type="password" id="cad-senha" placeholder="Senha" required>
+                            <button type="button" class="outline secondary toggle-senha" data-target="cad-senha" title="Mostrar/Ocultar senha">👁️</button>
+                        </fieldset>
+                        <select id="cad-perfil" required>
+                            <option value="aluno">Sou Aluno</option>
+                            <option value="professor">Sou Professor (Admin)</option>
+                        </select>
+                        <button type="submit" class="secondary">Cadastrar</button>
+                    </form>
+                </article>
+            </div>
+        </section>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Aluno</th>
-                    <th>Disciplina</th>
-                    <th>Turma</th>
-                    <th>Nota 1</th>
-                    <th>Nota 2</th>
-                    <th>Média</th>
-                    <th>Status</th>
-                    <th>Ação</th>
-                </tr>
-            </thead>
-            <tbody id="tabela-corpo">
-                <!-- aparece aqui -->
-            </tbody>
-        </table>
+        <!-- TELA 2: SISTEMA DE NOTAS -->
+        <section id="tela-sistema" hidden>
+            <nav>
+                <ul>
+                    <li><strong id="info-usuario"></strong></li>
+                </ul>
+                <ul>
+                    <li><button id="btn-sair" class="outline secondary">Sair</button></li>
+                </ul>
+            </nav>
+
+            <hr>
+
+            <!-- Formulário visível apenas para Professor -->
+            <div id="area-professor">
+                <form id="form-notas">
+                    <div class="grid">
+                        <input type="text" id="aluno" list="lista-alunos" placeholder="Nome do aluno" required>
+                        <datalist id="lista-alunos"></datalist>
+
+                        <input type="text" id="disciplina" placeholder="Disciplina" required>
+                        <input type="text" id="turma" placeholder="Turma" required>
+                    </div>
+                    <div class="grid">
+                        <input type="number" id="nota1" placeholder="Nota 1" step="0.1" min="0" max="10" required>
+                        <input type="number" id="nota2" placeholder="Nota 2" step="0.1" min="0" max="10" required>
+                        <button type="submit">Lançar Nota</button>
+                    </div>
+                </form>
+                <hr>
+            </div>
+
+            <!-- Tabela de Notas -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aluno</th>
+                        <th>Disciplina</th>
+                        <th>Turma</th>
+                        <th>Nota 1</th>
+                        <th>Nota 2</th>
+                        <th>Média</th>
+                        <th>Status</th>
+                        <th id="col-acao">Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-corpo"></tbody>
+            </table>
+            <p id="msg-vazio" hidden><small>Nenhuma nota lançada para exibir.</small></p>
+        </section>
     </main>
 
     <script src="./JS/script.js"></script>
